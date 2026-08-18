@@ -1,5 +1,7 @@
 # certinertia
 
+[![tests](https://github.com/uiuliiana/certinertia/actions/workflows/tests.yml/badge.svg)](https://github.com/uiuliiana/certinertia/actions/workflows/tests.yml)
+
 Certified inertia and eigenvalue counting for real symmetric matrices,
 in Arb ball arithmetic through python-flint.
 
