@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certinertia"
+version = "0.1.0"
+description = "Certified inertia and eigenvalue counting for symmetric matrices in ball arithmetic"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["python-flint>=0.9"]
+keywords = ["inertia", "eigenvalues", "interval arithmetic", "certified computation", "Bunch-Kaufman", "Arb"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[[project.authors]]
+name = "Iuliiana Unesikhina"
+
+[project.urls]
+Homepage = "https://github.com/uiuliiana/certinertia"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
