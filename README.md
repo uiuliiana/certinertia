@@ -11,8 +11,10 @@ or refused.
 ## Install
 
 ```
-pip install certinertia
+pip install git+https://github.com/uiuliiana/certinertia.git
 ```
+
+Requires python-flint 0.9 or later. A PyPI release will follow at v0.2.0.
 
 ## Use
 
@@ -29,6 +31,19 @@ count_below(H, arb(2))  # 1
 Precision is raised automatically until the signs are decided. Bisecting
 on count_below localises an eigenvalue to any accuracy.
 
+## Example
+
+`examples/walkthrough.py` answers four questions about an 8x8 matrix whose
+spectrum is known in closed form: definiteness, a count below a threshold,
+the smallest eigenvalue to 45 digits, and a 2x2 case where numpy reports a
+zero eigenvalue that is not there.
+
+The example also needs numpy, which certinertia itself does not require.
+
+```
+python examples/walkthrough.py
+```
+
 ## Method
 
 Bunch-Kaufman with alpha = (1 + sqrt(17)) / 8. A zero or small diagonal
@@ -44,7 +59,9 @@ Singular matrices cannot be certified. A zero eigenvalue and an
 arbitrarily small one are the same ball, so escalation never reaches a
 decision and IndeterminateSign is raised at max_prec.
 
-Localisation is unaffected, since the shift is chosen off the spectrum.
+This applies to count_below when the threshold is itself an eigenvalue,
+since H - g*I is then singular. Shift g off the spectrum; see
+count_below_safe in the example.
 
 ## Licence
 
